@@ -1,0 +1,11 @@
+<section class="wrap section page login-wrap">
+  <div class="login-photo"><h2>Make your next trip unforgettable.</h2></div>
+  <form class="panel login-panel" #form="ngForm" (ngSubmit)="submit()">
+    <p class="eyebrow">YOUR ACCOUNT</p><h1>Welcome back.</h1><p class="intro">Sign in to GeoTrail.</p>
+    <label>Email<input name="email" type="email" [(ngModel)]="email" required email placeholder="Your email"></label>
+    <label>Password<input name="password" type="password" [(ngModel)]="password" required placeholder="Your password"></label>
+    <button class="button primary" type="submit" [disabled]="form.invalid">Log in</button>
+    <p class="error" *ngIf="error">{{error}}</p>
+    <div class="demo"><strong>Demo account</strong><p>student@geotrail.ge<br>travel123</p></div>
+  </form>
+</section>

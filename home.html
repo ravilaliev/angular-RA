@@ -1,0 +1,18 @@
+<section class="hero">
+  <div class="wrap hero-copy">
+    <p class="eyebrow light">YOUR NEXT ADVENTURE</p>
+    <h1>Georgia is<br>calling.</h1>
+    <p>From the peaks of the Caucasus to the Black Sea, discover extraordinary places with GeoTrail.</p>
+    <a class="button primary" routerLink="/tours">Explore tours →</a>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="section-heading"><div><p class="eyebrow">FIND YOUR ESCAPE</p><h2>Popular destinations</h2></div><a class="text-link" routerLink="/tours">View all tours →</a></div>
+  <div class="cards">
+    <article class="tour-card" *ngFor="let tour of travel.tours">
+      <a [routerLink]="['/tours', tour.id]"><img [src]="tour.image" [alt]="tour.name"></a>
+      <div class="card-content"><p class="muted">{{tour.area}} · {{tour.days}} day(s)</p><h3>{{tour.name}}</h3><div class="card-bottom"><strong>{{tour.price}} GEL <small>/ person</small></strong><a class="text-link" [routerLink]="['/tours',tour.id]">Details →</a></div></div>
+    </article>
+  </div>
+</section>
+<section class="benefits"><div class="wrap benefit-grid"><div><h3>Local knowledge</h3><p>Explore Georgia with people who know it.</p></div><div><h3>Small-group trips</h3><p>More time to enjoy each destination.</p></div><div><h3>Simple booking</h3><p>Choose your tour and reserve in minutes.</p></div></div></section>

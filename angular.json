@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "travel-agency": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": ".",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/travel-agency",
+            "index": "index.html",
+            "browser": "main.ts",
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              {
+                "glob": "kazbegi.jpg",
+                "input": ".",
+                "output": "/"
+              },
+              {
+                "glob": "batumi.jpg",
+                "input": ".",
+                "output": "/"
+              },
+              {
+                "glob": "tbilisi.webp",
+                "input": ".",
+                "output": "/"
+              },
+              {
+                "glob": "image-credits.txt",
+                "input": ".",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "styles.css"
+            ]
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "travel-agency:build"
+          }
+        }
+      }
+    }
+  }
+}

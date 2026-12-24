@@ -1,0 +1,15 @@
+<section class="wrap section page">
+  <p class="eyebrow">LET'S GO</p><h1>Book your trip.</h1><p class="intro">Choose a tour and tell us a little about yourself.</p>
+  <div class="booking-grid">
+    <form class="panel" #form="ngForm" (ngSubmit)="submit()">
+      <h2>Reservation details</h2>
+      <label>Tour<select name="tour" [(ngModel)]="tourId"><option *ngFor="let item of travel.tours" [ngValue]="item.id">{{item.name}}</option></select></label>
+      <label>Full name<input name="name" [(ngModel)]="name" required placeholder="Your full name"></label>
+      <label>Email<input name="email" type="email" [(ngModel)]="email" required email placeholder="you@example.com"></label>
+      <div class="form-row"><label>Travel date<input name="date" type="date" [(ngModel)]="date" [min]="today" required></label><label>Guests<input name="guests" type="number" [(ngModel)]="guests" min="1" max="10" step="1" required></label></div>
+      <button class="button primary" type="submit" [disabled]="form.invalid || success || date < today || !name.trim()">Confirm booking</button>
+      <p class="success" *ngIf="success">Reservation saved on this device. <a routerLink="/tours">Explore more tours</a></p>
+    </form>
+    <aside class="panel summary" *ngIf="tour as selected"><img [src]="selected.image" [alt]="selected.name"><h2>{{selected.name}}</h2><p class="muted">{{selected.days}} day(s) · {{selected.area}}</p><div class="summary-line"><span>Price × guests</span><strong>{{selected.price}} × {{guests || 0}} GEL</strong></div><div class="summary-line total"><span>Total</span><strong>{{total}} GEL</strong></div><p class="muted">Demo reservation — no payment required.</p></aside>
+  </div>
+</section>
